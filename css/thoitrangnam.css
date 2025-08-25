@@ -1,0 +1,227 @@
+/* Men's Fashion Page - Blue Theme */
+:root {
+    --blue-primary: #1976d2;
+    --blue-primary-hover: #1565c0;
+    --blue-light: #bbdefb;
+    --blue-dark: #0d47a1;
+    --blue-gradient: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--blue-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Button Styling */
+.btn-primary {
+    background: var(--blue-gradient);
+    border: none;
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--blue-primary);
+    border-color: var(--blue-primary);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--blue-primary);
+    border-color: var(--blue-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card .badge {
+    background: var(--blue-gradient);
+    border: none;
+    font-weight: 600;
+}
+
+/* Price Styling */
+.text-primary {
+    color: var(--blue-primary) !important;
+    font-weight: 700;
+}
+
+/* Filter Section */
+.filter-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--blue-primary);
+    border-color: var(--blue-light);
+    transition: all 0.3s ease;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--blue-gradient);
+    border-color: var(--blue-primary);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--blue-light);
+    border-color: var(--blue-primary);
+    color: var(--blue-dark);
+}
+
+/* Section Titles */
+.section-title {
+    color: var(--blue-dark);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--blue-gradient);
+    border-radius: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+    
+    .product-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .filter-section {
+        padding: 1.5rem;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    border: 3px solid var(--blue-light);
+    border-top: 3px solid var(--blue-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Back to top button */
+.back-to-top {
+    background: var(--blue-gradient);
+    border: none;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+}
+
+/* List view styling */
+.product-list-view .product-card {
+    margin-bottom: 1.5rem;
+}
+
+.product-list-view .row {
+    display: block;
+}
+
+.product-list-view .col-lg-3,
+.product-list-view .col-md-4,
+.product-list-view .col-sm-6 {
+    width: 100%;
+    max-width: none;
+    flex: none;
+}
+
+.product-list-view .card {
+    flex-direction: row;
+    align-items: center;
+}
+
+.product-list-view .card-img-top {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.product-list-view .card-body {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.product-list-view .card-footer {
+    width: auto;
+    flex-shrink: 0;
+    padding: 1.5rem;
+}
+
+.product-list-view .btn-group {
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+/* Ensure product images never scale on hover (override global .card:hover .card-img-top) */
+/* rule removed during cleanup */

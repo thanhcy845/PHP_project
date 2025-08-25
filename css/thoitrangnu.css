@@ -1,0 +1,271 @@
+/* Women's Fashion Page - Pink Theme */
+:root {
+    --pink-primary: #e91e63;
+    --pink-primary-hover: #c2185b;
+    --pink-light: #f8bbd9;
+    --pink-dark: #ad1457;
+    --pink-gradient: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+}
+
+/* Hero Section */
+.hero-section {
+    background: var(--pink-gradient);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Button Styling */
+.btn-primary {
+    background: var(--pink-gradient);
+    border: none;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #c2185b 0%, #ad1457 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+}
+
+.btn-outline-primary {
+    color: var(--pink-primary);
+    border-color: var(--pink-primary);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--pink-primary);
+    border-color: var(--pink-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.product-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+/* card-img-top rules removed during cleanup */
+
+.product-card .badge {
+    background: var(--pink-gradient);
+    border: none;
+    font-weight: 600;
+}
+
+/* Price Styling */
+.text-primary {
+    color: var(--pink-primary) !important;
+    font-weight: 700;
+}
+
+/* Filter Section */
+.filter-section {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--pink-primary);
+    border-color: var(--pink-light);
+    transition: all 0.3s ease;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--pink-gradient);
+    border-color: var(--pink-primary);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--pink-light);
+    border-color: var(--pink-primary);
+    color: var(--pink-dark);
+}
+
+/* Section Titles */
+.section-title {
+    color: var(--pink-dark);
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--pink-gradient);
+    border-radius: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 3rem 0;
+    }
+    
+    .product-card {
+        margin-bottom: 1.5rem;
+    }
+    
+    .filter-section {
+        padding: 1.5rem;
+    }
+}
+
+/* Loading Animation */
+.loading-spinner {
+    border: 3px solid var(--pink-light);
+    border-top: 3px solid var(--pink-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Back to top button */
+.back-to-top {
+    background: var(--pink-gradient);
+    border: none;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+}
+
+/* Fix grid/list buttons to use pink theme */
+.btn-group .btn-outline-primary {
+    color: var(--pink-primary);
+    border-color: var(--pink-primary);
+}
+
+.btn-group .btn-outline-primary.active,
+.btn-group .btn-outline-primary:hover {
+    background-color: var(--pink-primary);
+    border-color: var(--pink-primary);
+    color: white;
+}
+
+/* List view styling */
+.product-list-view .product-card {
+    margin-bottom: 1.5rem;
+}
+
+.product-list-view .row {
+    display: block;
+}
+
+.product-list-view .col-lg-3,
+.product-list-view .col-md-4,
+.product-list-view .col-sm-6 {
+    width: 100%;
+    max-width: none;
+    flex: none;
+}
+
+.product-list-view .card {
+    flex-direction: row;
+    align-items: center;
+}
+
+.product-list-view .card-img-top {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.product-list-view .card-body {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.product-list-view .card-footer {
+    width: auto;
+    flex-shrink: 0;
+    padding: 1.5rem;
+}
+
+.product-list-view .btn-group {
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+
+/* Ensure product images never scale on hover (override global .card:hover .card-img-top) */
+/* rule removed during cleanup */
+
+/* Special women's elements */
+.women-badge {
+    background: var(--pink-gradient);
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.women-icon {
+    color: var(--pink-primary);
+    font-size: 1.2em;
+}
+
+/* Elegant animations for women's page */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
